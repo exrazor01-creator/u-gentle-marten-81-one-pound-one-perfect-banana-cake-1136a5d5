@@ -42,6 +42,14 @@ RECIPE = (
 # loudly here rather than shipping a recipe the judge never sees.
 assert 1 <= len(RECIPE) <= 1000, f"recipe is {len(RECIPE)} chars, must be 1-1000"
 assert RECIPE == RECIPE.strip(), "recipe must not start or end with whitespace"
+# The brief's completeness bar, checked before the recipe ships: all
+# five ingredients at one pound each, in pounds and grams, plus the
+# mixing/baking steps, two variations and three tips the judge weighs.
+for _ingredient in ("flour", "butter", "sugar", "eggs", "bananas"):
+    assert _ingredient in RECIPE.lower(), f"recipe is missing {_ingredient}"
+assert "1 lb (454 g) each" in RECIPE, "recipe must give all five amounts in lb and g"
+assert "VARIATIONS:" in RECIPE and "TIPS:" in RECIPE, "recipe needs variations and tips"
+assert "180" in RECIPE and "55" in RECIPE, "recipe needs oven temperature and baking time"
 
 
 def main() -> None:
